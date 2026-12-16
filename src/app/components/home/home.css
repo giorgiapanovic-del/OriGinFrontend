@@ -1,0 +1,464 @@
+
+/* =====================================
+   FONT
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+
+/* =====================================
+   COLORI GLOBALI
+===================================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: #292823;
+  background: #faf8f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.main-toolbar {
+  height: 96px;
+  min-height: 96px;
+  padding: 0 10.5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #faf8f1 !important;
+  color: #292823;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  transition: background 0.3s ease,
+              box-shadow 0.3s ease,
+              border-bottom 0.3s ease;
+}
+
+/* SOLO QUANDO SCORRI */
+
+.main-toolbar.scrolled {
+  background: rgba(250, 248, 241, 0.45) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-bottom: 1px solid rgba(230, 225, 214, 0.5) !important;
+  box-shadow: 0 3px 8px rgba(41, 40, 35, 0.04) !important;
+}
+
+
+/* MENU BUTTON */
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #292823;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.menu-button mat-icon {
+  font-size: 25px;
+}
+
+
+/* LOGO */
+
+.toolbar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  color: #292823;
+}
+
+.logo-botanica {
+  font-style: italic;
+  color: #b99560;
+}
+
+
+/* HEADER ACTIONS */
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+}
+
+.toolbar-actions button {
+  color: #292823;
+  position: relative;
+}
+
+.toolbar-actions mat-icon {
+  font-size: 27px;
+  width: 27px;
+  height: 27px;
+}
+
+
+/* CARRELLO */
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: #58695c;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 355px;
+  max-width: 88vw;
+  height: 100vh;
+
+  background: #faf8f1;
+  color: #292823;
+
+  z-index: 1100;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+  box-sizing: border-box;
+
+  border-right: 1px solid #e6e1d6;
+  box-shadow: 4px 0 20px rgba(41, 40, 35, 0.08);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+
+/* SIDEBAR HEADER */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e6e1d6;
+
+  font-size: 22px;
+  font-weight: 600;
+  color: #292823;
+}
+
+.sidebar-header button {
+  color: #292823;
+}
+
+
+/* SIDEBAR LINKS */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px 12px;
+  color: #292823;
+
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+  font-size: 15px;
+}
+
+.sidebar-nav a:hover {
+  background: #eeeae0;
+  color: #58695c;
+}
+
+.sidebar-nav mat-icon {
+  color: #858174;
+}
+
+
+/* SIDEBAR DESCRIPTION */
+
+.sidebar-description {
+  margin-top: auto;
+  padding-top: 30px;
+  border-top: 1px solid #e6e1d6;
+}
+
+.sidebar-description p {
+  color: #77766f;
+  line-height: 1.7;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+
+/* PERSONALIZZA BUTTON */
+
+.custom-button {
+  width: 100%;
+  min-height: 54px;
+
+  background: #58695C !important;
+  color: #ffffff !important;
+
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+
+/* =====================================
+   SIDEBAR OVERLAY
+===================================== */
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(41, 40, 35, 0.35);
+
+  z-index: 1050;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* =====================================
+   HOME
+===================================== */
+
+.home-content {
+  min-height: calc(100vh - 96px);
+  background: #faf8f1;
+}
+
+.hero {
+  min-height: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 40px 24px 0;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1000px;
+}
+
+
+/* EYEBROW */
+
+.hero-eyebrow {
+  color: #b99560;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+
+/* TITOLO */
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #292823;
+  margin: 0 auto 30px;
+}
+
+.hero h1 em {
+  color: #58695c;
+  font-style: italic;
+}
+
+
+/* DESCRIZIONE */
+
+.hero-description {
+  max-width: 650px;
+  margin: 0 auto 40px;
+
+  color: #77766f;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+
+/* =====================================
+   HERO BUTTONS
+===================================== */
+
+.hero-button {
+  min-width: 185px;
+  height: 62px;
+  padding: 0 30px;
+
+  border-radius: 40px;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+/* =====================================
+   IMAGE BANNER
+===================================== */
+
+.image-banner {
+  width: 85%;
+  max-width: 1200px;
+  height: 500px;
+  margin: 0 auto 40px;
+
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.image-banner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .toolbar-title {
+    font-size: 25px;
+  }
+
+  .menu-button {
+    gap: 4px;
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+
+  .toolbar-actions {
+    gap: 5px;
+  }
+
+  .hero {
+    min-height: calc(100vh - 75px);
+    padding: 50px 20px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .sidebar {
+    width: 320px;
+    max-width: 85vw;
+  }
+
+  .image-banner {
+    width: 90%;
+    height: 300px;
+    border-radius: 18px;
+  }
+}
