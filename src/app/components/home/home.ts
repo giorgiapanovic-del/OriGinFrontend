@@ -27,31 +27,35 @@ export class Home implements AfterViewInit, OnDestroy  {
   isScrolled = false;
 
   ngAfterViewInit() {
-  const section = document.getElementById('create-your-gin');
+    const section = document.getElementById('create-your-gin');
 
-  if (!section) return;
+    if (!section) return;
 
-  this.sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
+    this.sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+
         if (entry.isIntersecting) {
-          this.routing.navigate(['/home/create-your-gin'], {
-            replaceUrl: true
-          });
+          if (this.routing.url !== '/home/create-your-gin') {
+            this.routing.navigate(['/home/create-your-gin'], {
+              replaceUrl: true
+            });
+          }
         } else if (window.scrollY < section.offsetTop) {
-          this.routing.navigate(['/home'], {
-            replaceUrl: true
-          });
+          if (this.routing.url !== '/home') {
+            this.routing.navigate(['/home'], {
+              replaceUrl: true
+            });
+          }
         }
-      });
-    },
-    {
-      threshold: 0.3
-    }
-  );
+      },
+      {
+        threshold: 0.3
+      }
+    );
 
-  this.sectionObserver.observe(section);
-}
+    this.sectionObserver.observe(section);
+  }
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
@@ -74,13 +78,34 @@ export class Home implements AfterViewInit, OnDestroy  {
     console.log('logout');
   }
 
- scrollToSection(sectionId: string) {
+  // Raggiunge la sezione Crea il tuo Gin
+  scrollToSection(sectionId: string) {
     this.closeMenu();
 
-    this.routing.navigate(['/home/create-your-gin']).then(() => {
+    const navigateAndScroll = () => {
       document.getElementById(sectionId)?.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
+      });
+    };
+
+    if (this.routing.url !== '/home/create-your-gin') {
+      this.routing.navigate(['/home/create-your-gin']).then(() => {
+        setTimeout(navigateAndScroll, 100);
+      });
+    } else {
+      navigateAndScroll();
+    }
+  }
+
+   // Torna all'inizio della Home
+  goToHome() {
+    this.closeMenu();
+
+    this.routing.navigate(['/home']).then(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
       });
     });
   }

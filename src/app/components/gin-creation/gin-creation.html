@@ -1,0 +1,219 @@
+<div class="gin-page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      IL TUO<br>
+      GIN
+    </div>
+
+    <div class="menu">☰</div>
+  </header>
+
+  <main class="layout">
+
+   <!-- ANTEPRIMA GIN -->
+    <section class="preview">
+      <div class="fruit fruit-one">🍊</div>
+      <div class="fruit fruit-two">🍋</div>
+
+      <!-- LATO SINISTRO DELLA BOTTIGLIA -->
+      <div class="side-botanicals left" aria-live="polite">
+        @for (botanical of selectedBotanicals(); track botanical.id; let i = $index) {
+          @if (i % 2 === 0) {
+            <div class="added-botanical" [title]="botanical.name">
+              @if (botanical.imageUrl && !hasBrokenImage(botanical.id)) {
+                <img
+                  [src]="getBotanicalImageUrl(botanical)"
+                  [alt]="botanical.name"
+                  (error)="onImageError(botanical.id)">
+              } @else {
+                <span>🌿</span>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <!-- BOTTIGLIA SEMPRE CENTRALE E VISIBILE -->
+      <div class="bottle">
+        <div class="bottle-neck"></div>
+        <span>IL TUO GIN</span>
+      </div>
+
+      <!-- LATO DESTRO DELLA BOTTIGLIA -->
+      <div class="side-botanicals right" aria-live="polite">
+        @for (botanical of selectedBotanicals(); track botanical.id; let i = $index) {
+          @if (i % 2 === 1) {
+            <div class="added-botanical" [title]="botanical.name">
+              @if (botanical.imageUrl && !hasBrokenImage(botanical.id)) {
+                <img
+                  [src]="getBotanicalImageUrl(botanical)"
+                  [alt]="botanical.name"
+                  (error)="onImageError(botanical.id)">
+              } @else {
+                <span>🌿</span>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <div class="fruit fruit-three">🌿</div>
+      <div class="fruit fruit-four">🍊</div>
+    </section>  
+
+    <!-- AREA CREAZIONE -->
+    <section class="creation">
+
+      <!-- CATEGORIE -->
+      <div class="categories">
+        @for (category of categories(); track category.id) {
+          <button
+            type="button"
+            class="category-button"
+            [class.active]="selectedCategory()?.id === category.id"
+            (click)="selectCategory(category)">
+
+            <span class="category-icon">
+              {{ getCategoryIcon(category.name) }}
+            </span>
+
+            <span class="category-name">
+              {{ category.name }}
+            </span>
+          </button>
+        }
+      </div>
+
+      <!-- TITOLO -->
+      <div class="title">
+        <h1>Prosegui</h1>
+        <span>STEP {{ step().toString().padStart(2, '0') }}</span>
+      </div>
+
+      <!-- STATO DI CARICAMENTO -->
+      @if (loading()) {
+        <div class="loading">
+          Caricamento botaniche...
+        </div>
+      }
+
+      <!-- CAROSELLO BOTANICHE CON FRECCE SINISTRA / DESTRA -->
+      <div class="botanical-carousel" [style.opacity]="loading() ? 0.5 : 1">
+        <button
+          type="button"
+          class="carousel-arrow prev"
+          aria-label="Scorri botaniche a sinistra"
+          [disabled]="!canScrollLeft()"
+          (click)="scrollBotanicals(-1)">
+          ←
+        </button>
+
+        <div
+          #botanicalsTrack
+          class="botanical-grid"
+          (scroll)="updateScrollButtons()">
+          @for (botanical of botanicals(); track botanical.id) {
+            <article
+              class="botanical-card"
+              [class.selected]="isSelected(botanical)"
+              (click)="toggleBotanical(botanical)">
+
+              <div class="card-status">
+                {{ isSelected(botanical) ? '✓ Selezionata' : 'Seleziona' }}
+              </div>
+
+              <div class="botanical-image">
+                @if (botanical.imageUrl && !hasBrokenImage(botanical.id)) {
+                  <img
+                    [src]="getBotanicalImageUrl(botanical)"
+                    [alt]="botanical.name"
+                    (error)="onImageError(botanical.id)">
+                } @else {
+                  <span>🌿</span>
+                }
+              </div>
+
+              <div class="botanical-info">
+                <h3>{{ botanical.name }}</h3>
+                <p>{{ botanical.description }}</p>
+                <p class="aromatic-notes">
+                  {{ botanical.aromaticNotes }}
+                </p>
+                <span class="price">
+                  + {{ botanical.extraPrice | currency:'EUR' }}
+                </span>
+              </div>
+            </article>
+          } @empty {
+            @if (!loading()) {
+              <p>
+                Nessuna botanica disponibile in questa categoria.
+              </p>
+            }
+          }
+        </div>
+
+        <button
+          type="button"
+          class="carousel-arrow next"
+          aria-label="Scorri botaniche a destra"
+          [disabled]="!canScrollRight()"
+          (click)="scrollBotanicals(1)">
+          →
+        </button>
+      </div>
+
+      <!-- BOTANICHE SELEZIONATE -->
+      <section class="selection">
+        <h2>Le botaniche selezionate</h2>
+
+        <div class="selected-list">
+          @for (botanical of selectedBotanicals(); track botanical.id) {
+            <div class="selected-item">
+              <span>{{ botanical.name }}</span>
+              <button
+                type="button"
+                aria-label="Rimuovi botanica"
+                (click)="removeBotanical(botanical)">
+                ×
+              </button>
+            </div>
+          } @empty {
+            <p>
+              Non hai ancora selezionato botaniche.
+            </p>
+          }
+        </div>
+
+        <small>
+          {{ selectedBotanicals().length }} /
+          {{ maxBotanicals }} botaniche selezionate
+        </small>
+      </section>
+
+      <!-- NAVIGAZIONE -->
+      <div class="footer">
+        @if (step() > 1) {
+          <button
+            type="button"
+            class="previous"
+            (click)="previousStep()">
+            ← INDIETRO
+          </button>
+        }
+
+        <button
+          type="button"
+          class="next"
+          (click)="nextStep()">
+          PROSEGUI →
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
