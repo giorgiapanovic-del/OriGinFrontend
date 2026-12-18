@@ -24,12 +24,9 @@ import { AuthService } from '../../auth/auth-service';
 export class Home implements AfterViewInit, OnDestroy  {
 
   private readonly routing: Router = inject(Router);
-<<<<<<< HEAD
   private sectionObserver?: IntersectionObserver;
-=======
   public readonly auth:AuthService = inject(AuthService);
   private readonly util:UtilitiesServices = inject(UtilitiesServices);
->>>>>>> armijo
 
   menuOpen = false;
   isScrolled = false;
@@ -130,12 +127,7 @@ export class Home implements AfterViewInit, OnDestroy  {
     this.closeMenu();
   }
 
-<<<<<<< HEAD
   ngOnDestroy() {
     this.sectionObserver?.disconnect();
   }
-=======
-  
-
->>>>>>> armijo
 }
