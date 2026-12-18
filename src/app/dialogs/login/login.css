@@ -1,0 +1,669 @@
+
+/* =====================================
+   CONTENITORE GENERALE
+===================================== */
+
+:host {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    color: #292823;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.containerdialog-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+
+    padding: clamp(20px, 4vh, 38px) clamp(18px, 4vw, 42px) clamp(16px, 3vh, 32px);
+
+    background: #faf8f1;
+    overflow: visible;
+
+    --mdc-outlined-text-field-outline-color: #e6e1d6;
+    --mdc-outlined-text-field-hover-outline-color: #58695c;
+    --mdc-outlined-text-field-focus-outline-color: #58695c;
+    --mdc-outlined-text-field-label-text-color: #77766f;
+    --mdc-outlined-text-field-focus-label-text-color: #58695c;
+    --mdc-outlined-text-field-input-text-color: #292823;
+    --mdc-outlined-text-field-caret-color: #58695c;
+}
+
+
+/* =====================================
+   PULSANTE CHIUSURA
+===================================== */
+
+.dialog-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+
+    color: #77766f;
+    transition: all 0.2s ease;
+}
+
+.dialog-close-btn:hover {
+    color: #58695c;
+    background: #eeeae0;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.dialog-header {
+    flex-shrink: 0;
+    text-align: center;
+    margin-bottom: clamp(14px, 3vh, 30px);
+    padding: 0 10px;
+}
+
+.dialog-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #b99560;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.dialog-title {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 500;
+    line-height: 1.1;
+
+    color: #292823;
+    text-align: center;
+}
+
+.dialog-subtitle {
+    max-width: 330px;
+    margin: 12px auto 0;
+
+    color: #77766f;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   CONTENUTO MATERIAL
+   Nessuno scroll interno
+===================================== */
+
+mat-dialog-content,
+.mat-mdc-dialog-content {
+    display: block;
+
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+    scrollbar-width: none;
+}
+
+mat-dialog-content::-webkit-scrollbar,
+.mat-mdc-dialog-content::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}
+
+
+/* =====================================
+   FORM LOGIN / REGISTRAZIONE
+===================================== */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+}
+
+.dialog-field {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.dialog-field mat-icon[matPrefix] {
+    color: #858174;
+    margin-right: 10px;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* =====================================
+   PULSANTI FORM
+===================================== */
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.primary-action {
+    width: 100%;
+    min-height: 48px;
+
+    border-radius: 30px !important;
+
+    background: #58695c !important;
+    color: #ffffff !important;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    box-shadow: 0 4px 12px rgba(88, 105, 92, 0.15) !important;
+    transition: all 0.25s ease;
+}
+
+.primary-action:hover:not(:disabled) {
+    background: #465749 !important;
+    box-shadow: 0 6px 16px rgba(88, 105, 92, 0.25) !important;
+    transform: translateY(-1px);
+}
+
+.primary-action:disabled {
+    opacity: 0.55;
+}
+
+.secondary-action {
+    width: 100%;
+    min-height: 46px;
+
+    border: 1px solid #d8d1c2 !important;
+    border-radius: 30px !important;
+
+    color: #58695c !important;
+    background: transparent !important;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    transition: all 0.25s ease;
+}
+
+.secondary-action:hover:not(:disabled) {
+    background: #eeeae0 !important;
+    border-color: #58695c !important;
+}
+
+
+/* =====================================
+   SEPARATORE REGISTRAZIONE
+===================================== */
+
+.register-separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 5px 0;
+    color: #99958a;
+
+    font-size: 11px;
+    text-align: center;
+}
+
+.register-separator::before,
+.register-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e6e1d6;
+}
+
+
+/* =====================================
+   MESSAGGI
+===================================== */
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 12px;
+    margin: 5px 0 8px;
+
+    border-radius: 8px;
+    border: 1px solid #e8c9bf;
+
+    background: #f9eee9;
+    color: #a34f3e;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.error-message mat-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =====================================
+   AREA UTENTE
+===================================== */
+
+.user-area {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2.5vh, 22px);
+
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 5px;
+
+    overflow: visible;
+}
+
+
+/* BENVENUTO */
+
+.user-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.user-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(58px, 9vh, 76px);
+    height: clamp(58px, 9vh, 76px);
+
+    margin-bottom: 10px;
+
+    border-radius: 50%;
+    background: #eeeae0;
+}
+
+.user-icon {
+    font-size: clamp(34px, 5vh, 43px);
+    width: clamp(34px, 5vh, 43px);
+    height: clamp(34px, 5vh, 43px);
+    color: #58695c;
+}
+
+.user-welcome h3 {
+    margin: 0;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vh, 30px);
+    font-weight: 500;
+    color: #292823;
+}
+
+.welcome-username {
+    margin: 4px 0;
+
+    color: #58695c;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.welcome-description {
+    color: #99958a;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   MENU UTENTE
+===================================== */
+
+.user-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+/* Pulsante completo */
+
+.user-menu-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 53px;
+
+    padding: 0 14px !important;
+
+    border: 1px solid #e6e1d6 !important;
+    border-radius: 9px !important;
+
+    background: #fffdf8 !important;
+    color: #292823 !important;
+
+    text-align: left !important;
+    font-family: 'Montserrat', sans-serif;
+
+    opacity: 1 !important;
+}
+
+/* Contenitore interno Angular Material:
+   occupa tutta la larghezza del pulsante */
+
+.user-menu-item .mdc-button__label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
+
+/* Mantiene visibili i pulsanti disabilitati */
+
+.user-menu-item:disabled {
+    opacity: 1 !important;
+    color: #292823 !important;
+    cursor: default;
+}
+
+/* Icona iniziale */
+
+.user-menu-item mat-icon:first-child {
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0 !important;
+
+    color: #58695c;
+}
+
+/* Testo principale: sempre vicino all'icona */
+
+.menu-label {
+    order: 1;
+    flex: 0 1 auto;
+
+    margin: 0 !important;
+
+    color: #292823;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Eventuale valore secondario, ad esempio username */
+
+.menu-value {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 45%;
+
+    margin-left: auto;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #77766f;
+    font-size: 11px;
+}
+
+/* Freccia sempre all'estremità destra */
+
+.user-menu-item .menu-arrow {
+    order: 2;
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0 0 0 auto !important;
+
+    color: #b99560;
+}
+
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+.logout-container {
+    display: flex;
+    justify-content: center;
+    padding-top: 3px;
+}
+
+.logout-button {
+    width: 100%;
+    min-height: 46px;
+
+    border-radius: 30px !important;
+    border: 1px solid #d8d1c2 !important;
+
+    color: #77766f !important;
+    background: transparent !important;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+.logout-button:hover:not(:disabled) {
+    color: #a34f3e !important;
+    border-color: #d6aaa0 !important;
+    background: #f9eee9 !important;
+}
+
+.logout-button mat-icon {
+    margin-right: 7px;
+}
+
+
+/* =====================================
+   SCHERMI CON ALTEZZA RIDOTTA
+===================================== */
+
+@media (max-height: 760px) {
+    .containerdialog-container {
+        padding-top: 20px;
+        padding-bottom: 18px;
+    }
+
+    .dialog-header {
+        margin-bottom: 15px;
+    }
+
+    .user-area {
+        gap: 12px;
+    }
+
+    .user-icon-wrapper {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 6px;
+    }
+
+    .user-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 34px;
+    }
+
+    .user-welcome h3 {
+        font-size: 25px;
+    }
+
+    .user-menu {
+        gap: 7px;
+    }
+
+    .user-menu-item {
+        min-height: 46px;
+    }
+
+    .logout-button {
+        min-height: 42px;
+    }
+
+    .button-group {
+        gap: 7px;
+        margin-top: 6px;
+    }
+
+    .primary-action,
+    .secondary-action {
+        min-height: 42px;
+    }
+}
+
+
+/* =====================================
+   SCHERMI MOLTO BASSI
+===================================== */
+
+@media (max-height: 600px) {
+    .containerdialog-container {
+        padding: 14px 20px;
+    }
+
+    .dialog-header {
+        margin-bottom: 10px;
+    }
+
+    .dialog-eyebrow {
+        margin-bottom: 5px;
+        font-size: 9px;
+    }
+
+    .dialog-title {
+        font-size: 27px;
+    }
+
+    .dialog-subtitle {
+        margin-top: 5px;
+        font-size: 11px;
+    }
+
+    .user-area {
+        gap: 8px;
+    }
+
+    .user-icon-wrapper {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 4px;
+    }
+
+    .user-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 28px;
+    }
+
+    .user-welcome h3 {
+        font-size: 22px;
+    }
+
+    .welcome-username {
+        margin: 2px 0;
+        font-size: 13px;
+    }
+
+    .welcome-description {
+        font-size: 10px;
+    }
+
+    .user-menu {
+        gap: 5px;
+    }
+
+    .user-menu-item {
+        min-height: 40px;
+    }
+
+    .logout-button {
+        min-height: 38px;
+    }
+
+    .auth-form {
+        gap: 2px;
+    }
+
+    .button-group {
+        gap: 5px;
+        margin-top: 4px;
+    }
+
+    .primary-action,
+    .secondary-action {
+        min-height: 38px;
+    }
+}
+
+
+/* =====================================
+   SMARTPHONE
+===================================== */
+
+@media (max-width: 480px) {
+    .containerdialog-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .dialog-title {
+        font-size: 32px;
+    }
+
+    .user-menu-item {
+        padding: 0 11px !important;
+    }
+
+    .menu-label {
+        font-size: 11px;
+    }
+}
