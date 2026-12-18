@@ -15,7 +15,9 @@
     <!-- HEADER -->
     <div class="dialog-header">
 
-        <span class="dialog-eyebrow">ORIGIN • GIN ARTIGIANALE</span>
+        <span class="dialog-eyebrow">
+            ORIGIN • GIN ARTIGIANALE
+        </span>
 
         <h2 mat-dialog-title class="dialog-title">
 
@@ -37,7 +39,9 @@
 
     </div>
 
-    <mat-dialog-content>
+    <!-- CONTENUTO -->
+    <mat-dialog-content
+        [class.register-scroll]="!isLogged && isRegister()">
 
         <!-- ============================== -->
         <!-- AREA UTENTE -->
@@ -94,7 +98,9 @@
 
                         <span class="menu-label">I miei Gin</span>
 
-                        <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                        <mat-icon class="menu-arrow">
+                            chevron_right
+                        </mat-icon>
 
                     </button>
 
@@ -105,9 +111,13 @@
 
                         <mat-icon>credit_card</mat-icon>
 
-                        <span class="menu-label">Metodi di pagamento</span>
+                        <span class="menu-label">
+                            Metodi di pagamento
+                        </span>
 
-                        <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                        <mat-icon class="menu-arrow">
+                            chevron_right
+                        </mat-icon>
 
                     </button>
 
@@ -120,7 +130,9 @@
 
                         <span class="menu-label">Indirizzi</span>
 
-                        <mat-icon class="menu-arrow">chevron_right</mat-icon>
+                        <mat-icon class="menu-arrow">
+                            chevron_right
+                        </mat-icon>
 
                     </button>
 
@@ -176,7 +188,9 @@
 
                     <mat-label>Username</mat-label>
 
-                    <mat-icon matPrefix>person_outline</mat-icon>
+                    <mat-icon matPrefix>
+                        person_outline
+                    </mat-icon>
 
                     <input
                         matInput
@@ -199,7 +213,9 @@
 
                         <mat-label>Email</mat-label>
 
-                        <mat-icon matPrefix>mail_outline</mat-icon>
+                        <mat-icon matPrefix>
+                            mail_outline
+                        </mat-icon>
 
                         <input
                             matInput
@@ -220,7 +236,9 @@
 
                         <mat-label>Nome</mat-label>
 
-                        <mat-icon matPrefix>badge</mat-icon>
+                        <mat-icon matPrefix>
+                            badge
+                        </mat-icon>
 
                         <input
                             matInput
@@ -240,7 +258,9 @@
 
                         <mat-label>Cognome</mat-label>
 
-                        <mat-icon matPrefix>badge</mat-icon>
+                        <mat-icon matPrefix>
+                            badge
+                        </mat-icon>
 
                         <input
                             matInput
@@ -260,7 +280,9 @@
 
                         <mat-label>Data di nascita</mat-label>
 
-                        <mat-icon matPrefix>calendar_today</mat-icon>
+                        <mat-icon matPrefix>
+                            calendar_today
+                        </mat-icon>
 
                         <input
                             matInput
@@ -280,7 +302,9 @@
 
                     <mat-label>Password</mat-label>
 
-                    <mat-icon matPrefix>lock_outline</mat-icon>
+                    <mat-icon matPrefix>
+                        lock_outline
+                    </mat-icon>
 
                     <input
                         matInput
@@ -304,7 +328,9 @@
 
                         <mat-label>Conferma password</mat-label>
 
-                        <mat-icon matPrefix>lock</mat-icon>
+                        <mat-icon matPrefix>
+                            lock
+                        </mat-icon>
 
                         <input
                             matInput
